@@ -14,17 +14,20 @@
 
 ### Systemd service (optional)
 * make writable `/var/www/claude/` by the www-data user (`chown www-data /var/www/claude/`)
+* create a proper Claude config file in `/var/www/claude/config.yaml`
 * create systemd service file `/etc/systemd/system/claude.service` with this content:
 ```systemd
 [Unit]
 Description=Claude service
 After=network.target
 StartLimitIntervalSec=0
+
 [Service]
 Type=simple
 Restart=always
 RestartSec=1
 User=www-data
+Environment=CLAUDE_CONFIG_FILE=/var/www/claude/config.yaml
 ExecStart=/var/www/claude/bin/uvicorn claude.app:get_app --factory --port 5002 --workers 4 --host 0.0.0.0
 
 [Install]
