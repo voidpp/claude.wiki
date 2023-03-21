@@ -1,4 +1,4 @@
-## Create the installer
+### Create the installer
 
 ```
 invoke build
